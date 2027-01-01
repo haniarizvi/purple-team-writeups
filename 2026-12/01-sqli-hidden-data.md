@@ -17,7 +17,7 @@ Root Cause: Unsafe SQL query construction through string concatenation instead o
 Goal: Retrieve hidden or unreleased products from the database.
 
 Steps:
-1. Opened OWASP Juice Shop and selected a category (e.g., Gifts).
+1. Opened PortSwigger Web Security Academy shop and selected a category (e.g., Gifts).
 2. Intercepted the request using Burp Suite.
 3. Identified the URL parameter: /filter?category=Gifts.
 4. Injected a single quote (') to test for SQL errors.
@@ -39,7 +39,8 @@ Detection:
 - Monitor suspicious SQL patterns in HTTP requests.
 - Check application logs for SQL errors.
 - Monitor unusual database queries and unexpected data retrieval.
-- Use Burp Suite to identify vulnerable parameters.
+-Parameterized queries are essential for preventing SQL Injection.
+
 
 6. Lessons Learned
 1. User input should never be trusted without validation.
