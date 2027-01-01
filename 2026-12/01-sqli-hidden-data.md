@@ -36,13 +36,18 @@ The vulnerability worked because the application directly combined user input wi
 As a result, the original category restriction could be bypassed, allowing additional database records to be retrieved.
 
 5. Detection & Defense (Blue Team)
-Detection:
-- Monitor suspicious SQL patterns in HTTP requests.
-- Check application logs for SQL errors.
-- Monitor unusual database queries and unexpected data retrieval.
-- Parameterized queries are essential for preventing SQL Injection.
-- Detection through URL:gifts%27%20OR%201=1%20--
 
+Detection (What traces to look for):
+- Web server access logs: The request appears in the query string as
+  `/filter?category=Gifts%27%20OR%201=1%20--%27` — note the URL-encoded single quote (`%27`), spaces (`%20`), and SQL comment (`--`).
+- WAF / SIEM rule idea: Alert when a GET parameter contains a single quote followed by boolean logic (`OR 1=1`) and a SQL comment sequence (`--`, `#`, `/*`).
+- Application logs: SQL error messages or unexpected database responses.
+- Anomaly signal: A single category filter request returning far more rows than normal.
+
+Remediation (How to fix it):
+- Use **parameterized queries (prepared statements)** so user input is never concatenated into SQL.
+- Validate the `category` parameter against an **allowlist** of known categories.
+- Return generic error messages to users (avoid leaking SQL errors).
 
 6. Lessons Learned
 1. User input should never be trusted without validation.
