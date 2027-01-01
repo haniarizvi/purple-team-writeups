@@ -8,7 +8,7 @@ SQL injection vulnerability in WHERE clause allowing retrieval of hidden data
 - Date: 2026-12-30
 
 2. Vulnerability Summary
-- What is it? The product category filter takes user input and inserts it directly into a SQL `WHERE` clause without sanitization, allowing an attacker to alter the query logic.
+- The product category filter takes user input and inserts it directly into a SQL `WHERE` clause without sanitization, allowing an attacker to alter the query logic.
 - Root Cause: Unsafe string concatenation in the backend SQL query.
 
 3. Exploitation (Red Side)
@@ -20,5 +20,10 @@ SQL injection vulnerability in WHERE clause allowing retrieval of hidden data
   4. Added boolean logic `OR 1=1` to make the WHERE clause always true.
   5. Commented out the rest of the original query with `--`.
 - Payload Used:
-  ```sql
-  Gifts' OR 1=1 --'
+  ``sql
+  Gifts' OR 1=1 --' 
+
+4. Why it worked
+5. Detection & Defense (Blue Side)
+6.  Lessons Learned
+7. 
