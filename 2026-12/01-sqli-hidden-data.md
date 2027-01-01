@@ -41,6 +41,7 @@ Detection:
 - Check application logs for SQL errors.
 - Monitor unusual database queries and unexpected data retrieval.
 - Parameterized queries are essential for preventing SQL Injection.
+- Detection through URL:gifts%27%20OR%201=1%20--
 
 
 6. Lessons Learned
