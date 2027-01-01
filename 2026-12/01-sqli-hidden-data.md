@@ -8,22 +8,44 @@ SQL injection vulnerability in WHERE clause allowing retrieval of hidden data
 - Date: 2026-12-30
 
 2. Vulnerability Summary
-- The product category filter takes user input and inserts it directly into a SQL `WHERE` clause without sanitization, allowing an attacker to alter the query logic.
-- Root Cause: Unsafe string concatenation in the backend SQL query.
+The product category filter was vulnerable to SQL Injection because user input was directly inserted into the SQL WHERE clause without proper validation.
 
-3. Exploitation (Red Side)
-- Goal:Retrieve unreleased/hidden products from the database.
-- Steps:
-  1. Opened the shop and clicked a category (e.g., "Gifts").
-  2. Intercepted the request in Burp Suite / observed the URL parameter: `/filter?category=Gifts`.
-  3. Injected a single quote `'` to test for SQL error.
-  4. Added boolean logic `OR 1=1` to make the WHERE clause always true.
-  5. Commented out the rest of the original query with `--`.
-- Payload Used:
-  ``sql
-  Gifts' OR 1=1 --' 
+This allowed an attacker to manipulate the original database query and potentially access products that were not normally displayed.
 
-4. Why it worked
-5. Detection & Defense (Blue Side)
-6.  Lessons Learned
-7. 
+Root Cause: Unsafe SQL query construction through string concatenation instead of parameterized queries.
+3. Exploitation (Red Team)
+Goal: Retrieve hidden or unreleased products from the database.
+
+Steps:
+1. Opened OWASP Juice Shop and selected a category (e.g., Gifts).
+2. Intercepted the request using Burp Suite.
+3. Identified the URL parameter: /filter?category=Gifts.
+4. Injected a single quote (') to test for SQL errors.
+5. Added Boolean logic OR 1=1 to manipulate the query.
+6. Used -- to comment out the remaining SQL statement.
+Payload Used:
+Gifts' OR 1=1 --'
+
+
+4. Why It Worked
+The vulnerability worked because the application directly combined user input with its SQL query.
+- Single quote ('): Attempts to close the original SQL string.
+- OR 1=1: Adds a condition that always evaluates to TRUE.
+- Comment (--): Attempts to ignore the remaining SQL statement.
+As a result, the original category restriction could be bypassed, allowing additional database records to be retrieved.
+
+5. Detection & Defense (Blue Team)
+Detection:
+- Monitor suspicious SQL patterns in HTTP requests.
+- Check application logs for SQL errors.
+- Monitor unusual database queries and unexpected data retrieval.
+- Use Burp Suite to identify vulnerable parameters.
+
+6. Lessons Learned
+1. User input should never be trusted without validation.
+2. Unsafe SQL queries can expose sensitive database information.
+3. Burp Suite is useful for identifying and testing vulnerable parameters.
+4. Boolean logic can be used to manipulate SQL query conditions.
+5. Parameterized queries are essential for preventing SQL Injection.
+6. Security testing should include both exploitation and verification of fixes.
+
