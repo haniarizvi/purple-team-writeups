@@ -39,7 +39,7 @@ Detection:
 - Monitor suspicious SQL patterns in HTTP requests.
 - Check application logs for SQL errors.
 - Monitor unusual database queries and unexpected data retrieval.
--Parameterized queries are essential for preventing SQL Injection.
+- Parameterized queries are essential for preventing SQL Injection.
 
 
 6. Lessons Learned
