@@ -13,6 +13,7 @@ The product category filter was vulnerable to SQL Injection because user input w
 This allowed an attacker to manipulate the original database query and potentially access products that were not normally displayed.
 
 Root Cause: Unsafe SQL query construction through string concatenation instead of parameterized queries.
+
 3. Exploitation (Red Team)
 Goal: Retrieve hidden or unreleased products from the database.
 
